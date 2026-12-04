@@ -1,0 +1,15 @@
+[importlinter]
+root_packages =
+    hk_equity_snapshot_pipelines
+    strategy_lifecycle
+
+[importlinter:contract:contracts_artifacts_no_publish]
+name = Contracts and artifacts must not import publish or promotion matrix
+type = forbidden
+source_modules =
+    hk_equity_snapshot_pipelines.contracts
+    hk_equity_snapshot_pipelines.artifacts
+forbidden_modules =
+    hk_equity_snapshot_pipelines.publish
+    hk_equity_snapshot_pipelines.snapshot_promotion_matrix
+    strategy_lifecycle
