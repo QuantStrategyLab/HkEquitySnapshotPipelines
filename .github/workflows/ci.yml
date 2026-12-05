@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --upgrade pip
-          python -m pip install -e '.[test]' ruff==0.15.21 build
+          python -m pip install -e '.[test]' ruff==0.15.21 import-linter build
       - name: Verify dependencies
         run: |
           set -euo pipefail
@@ -31,6 +31,10 @@ jobs:
         run: |
           set -euo pipefail
           ruff check .
+      - name: Run import-linter architecture contract
+        run: |
+          set -euo pipefail
+          PYTHONPATH=src lint-imports
       - name: Run tests
         run: |
           set -euo pipefail
