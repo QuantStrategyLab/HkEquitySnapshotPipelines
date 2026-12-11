@@ -98,9 +98,9 @@ LongBridge 模式会从 Google Secret Manager 读取以下 secret，默认名称
 
 如果 GCP Workload Identity 绑定还没准备好，可以设置 `longbridge_credentials_mode=github_secrets`，并提供以下 GitHub Actions secrets：
 
-- `LONGBRIDGE_APP_KEY_HK`（兼容别名：`LONG_BRIDGE_APP_KEY_HK`）
-- `LONGBRIDGE_APP_SECRET_HK`（兼容别名：`LONG_BRIDGE_APP_SECRET_HK`）
-- `LONGBRIDGE_ACCESS_TOKEN_HK`（兼容别名：`LONG_BRIDGE_ACCESS_TOKEN_HK`、`LONGPORT_ACCESS_TOKEN_HK`）
+- `LONGBRIDGE_APP_KEY_HK`
+- `LONGBRIDGE_APP_SECRET_HK`
+- `LONGBRIDGE_ACCESS_TOKEN_HK`
 
 在 `github_secrets` 模式下，只要 `universe_path` / `factor_snapshot_path` 不使用 `gs://`，并且不设置 `execute_publish=true` 上传 GCS，LongBridge 输入生成不需要 GCP auth。
 
