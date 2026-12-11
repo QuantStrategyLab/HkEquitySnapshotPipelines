@@ -100,9 +100,9 @@ The default `longbridge_credentials_mode=secret_manager` reads these secrets fro
 
 If the GCP Workload Identity binding is not ready yet, set `longbridge_credentials_mode=github_secrets` and provide these GitHub Actions secrets instead:
 
-- `LONGBRIDGE_APP_KEY_HK` (alias supported: `LONG_BRIDGE_APP_KEY_HK`)
-- `LONGBRIDGE_APP_SECRET_HK` (alias supported: `LONG_BRIDGE_APP_SECRET_HK`)
-- `LONGBRIDGE_ACCESS_TOKEN_HK` (aliases supported: `LONG_BRIDGE_ACCESS_TOKEN_HK`, `LONGPORT_ACCESS_TOKEN_HK`)
+- `LONGBRIDGE_APP_KEY_HK`
+- `LONGBRIDGE_APP_SECRET_HK`
+- `LONGBRIDGE_ACCESS_TOKEN_HK`
 
 In `github_secrets` mode, LongBridge input generation does not require GCP auth unless `universe_path` / `factor_snapshot_path` uses `gs://` or `execute_publish=true` uploads to GCS.
 

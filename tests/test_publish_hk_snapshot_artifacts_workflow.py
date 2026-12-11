@@ -38,6 +38,10 @@ def test_publish_workflow_scopes_github_broker_secrets_to_generation_step():
     assert "LONG_BRIDGE_ACCESS_TOKEN_FROM_GITHUB_SECRET" in generation_step
     assert "inputs.input_source_mode == 'longbridge_openapi_staging'" in generation_step
     assert "inputs.longbridge_credentials_mode == 'github_secrets'" in generation_step
+    for name in ("LONGBRIDGE_APP_KEY_HK", "LONGBRIDGE_APP_SECRET_HK", "LONGBRIDGE_ACCESS_TOKEN_HK"):
+        assert f"secrets.{name}" in generation_step
+    assert "secrets.LONG_BRIDGE_" not in workflow
+    assert "secrets.LONGPORT_" not in workflow
 
 
 def test_publish_workflow_masks_broker_credentials_before_generation():
