@@ -1,5 +1,11 @@
 {
   "action_files": [
-    ".github/workflows/ci.yml"
+    ".github/workflows/ci.yml",
+    ".github/workflows/docs-check.yml",
+    ".github/workflows/engineering-governance.yml"
+  ],
+  "files": [
+    "pyproject.toml",
+    "uv.lock"
   ]
 }
