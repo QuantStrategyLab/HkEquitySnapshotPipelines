@@ -51,7 +51,7 @@ jobs:
           set -euo pipefail
           python scripts/write_monthly_snapshot_audit_issue.py \
             --source-repo "${GITHUB_REPOSITORY}" \
-            --source-ref "${GITHUB_REF_NAME}" \
+            --source-ref "${GITHUB_REF_NAME}"
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json
           with open("data/output/monthly_snapshot_audit/monthly_snapshot_audit_issue.json", "r", encoding="utf-8") as handle:
